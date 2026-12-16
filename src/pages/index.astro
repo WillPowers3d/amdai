@@ -1,61 +1,49 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import StatusPanel from '../components/StatusPanel.astro';
-import HouseRules from '../components/HouseRules.astro';
-import SiliconGrid from '../components/SiliconGrid.astro';
-import RigWizard from '../components/RigWizard.astro';
+import HomeStack from '../components/HomeStack.astro';
 import NextSteps from '../components/NextSteps.astro';
 import PrimaryPath from '../components/PrimaryPath.astro';
 import LabLogStrip from '../components/LabLogStrip.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 import SponsoredSlot from '../components/SponsoredSlot.astro';
 import StartHere from '../components/StartHere.astro';
-import { HERO_HEADLINE, officialLinks, site } from '../lib/site';
-
-const tutorials = (await getCollection('tutorials')).sort((a, b) => a.data.order - b.data.order);
-const posts = (await getCollection('blog'))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 3);
-const updates = (await getCollection('updates')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+import SiliconGrid from '../components/SiliconGrid.astro';
+import { HERO_HEADLINE, site } from '../lib/site';
 ---
 
 <Base>
   <main id="main">
     <section class="relative overflow-hidden border-b border-line">
       <style is:inline>
-        .silicon{position:absolute;top:0;left:0;right:0;height:40rem;overflow:hidden;pointer-events:none}
-        .silicon-glow{position:absolute;width:28rem;height:28rem;right:4%;top:5rem}
+        .silicon{position:absolute;top:0;left:0;right:0;height:22rem;overflow:hidden;pointer-events:none}
+        .silicon-glow{position:absolute;width:22rem;height:22rem;right:4%;top:2rem}
         .silicon-grid{position:absolute;inset:0}
-        .silicon-die{position:absolute;right:8%;top:6rem;width:min(22rem,46vw);aspect-ratio:1/1}
+        .silicon-die{position:absolute;right:8%;top:3rem;width:min(16rem,40vw);aspect-ratio:1/1}
       </style>
       <SiliconGrid />
-      <div class="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
-        <div>
-          <p class="kicker">Consumer Radeon · living notes</p>
-          <h1 class="display mt-5 max-w-xl text-4xl sm:text-6xl lg:text-[4.4rem]">
-            {HERO_HEADLINE}
-          </h1>
-          <StartHere />
-          <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            AMDai is the independent notebook for home-lab AI on Radeon. Which GGUF, which engine, whether it fits your VRAM — grounded in a two-card test rig, written for people who buy one GPU.
-          </p>
-          <p class="mt-4 max-w-xl text-muted">
-            Our test rig is two <strong class="font-medium text-ink">{site.officialGpu}</strong> cards
-            (<code class="rounded bg-accent-soft px-1.5 py-0.5 font-mono text-[0.95em] text-accent-ink">gfx1201</code>, 32&nbsp;GB each) and 256&nbsp;GB DDR5.
-            The daily driver uses <strong class="font-medium text-ink">one</strong> card.
-          </p>
-          <p class="mt-5 flex flex-wrap gap-3">
-            <a class="btn-primary" href="/start">Get started</a>
-            <a class="btn-ghost" href="/setup">First-run setup</a>
-            <a class="btn-ghost" href="/gpus/r9700">R9700 recipe</a>
-            <a class="btn-ghost" href="/benchmarks">Benchmarks</a>
-          </p>
-          <div class="mt-4 max-w-xl">
-            <a class="text-sm underline decoration-accent/40" href="/stack-lab">Radeon Stack Lab notes</a>
-          </div>
+      <div class="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
+        <p class="kicker">Consumer Radeon · living notes</p>
+        <h1 class="display mt-4 max-w-3xl text-4xl sm:text-6xl lg:text-[4.2rem]">
+          {HERO_HEADLINE}
+        </h1>
+        <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
+          Independent notebook for home-lab AI on Radeon. Pick the card, then the job — the stack, quant, and next page update as you go.
+        </p>
+        <p class="mt-4 max-w-2xl text-sm text-muted">
+          Test rig: two <strong class="font-medium text-ink">{site.officialGpu}</strong> cards
+          (<code class="rounded bg-accent-soft px-1.5 py-0.5 font-mono text-[0.95em] text-accent-ink">gfx1201</code>, 32&nbsp;GB each) and 256&nbsp;GB DDR5. Daily driver uses one card. House RAM kit is 96&nbsp;GB.
+        </p>
+        <p class="mt-5 flex flex-wrap gap-3">
+          <a class="btn-primary" href="/start">Get started</a>
+          <a class="btn-ghost" href="/setup">First-run setup</a>
+          <a class="btn-ghost" href="/benchmarks">Benchmarks</a>
+          <a class="btn-ghost" href="/stack-lab">Stack Lab notes</a>
+        </p>
+        <div class="mt-8">
+          <HomeStack />
         </div>
-        <RigWizard />
+        <StartHere />
       </div>
     </section>
 
@@ -66,189 +54,42 @@ const updates = (await getCollection('updates')).sort((a, b) => b.data.date.valu
     </section>
 
     <section class="border-b border-line">
-      <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+      <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <StatusPanel />
       </div>
     </section>
 
-    <PrimaryPath />
+    <section class="border-b border-line">
+      <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+        <p class="kicker">One path</p>
+        <h2 class="display mt-2 text-2xl sm:text-3xl">Landing to a measured recipe</h2>
+        <PrimaryPath compact />
+      </div>
+    </section>
 
     <LabLogStrip />
 
-    <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-      <p class="kicker">From the rig</p>
-      <h2 class="display mt-2 text-3xl sm:text-4xl">Tested stacks, measured where we have numbers</h2>
-      <div class="mt-8 grid gap-4 lg:grid-cols-3">
-        <a class="card p-6" href="/stacks">
-          <p class="kicker">Daily driver</p>
-          <h3 class="mt-2 text-2xl tracking-tight">Qwen3.6-35B-A3B · UD-Q5_K_XL</h3>
-          <p class="mt-3 text-muted">llama.cpp Vulkan on one R9700. 262K context, f16 KV, 0% RAM offload. <strong class="text-ink">102.39 tok/s</strong> short context, 90.52 at 32K, 66.43 at 128K, 44.4 at 256K — Measured on our rig, 2026-10.</p>
-          <p class="mt-4 flex flex-wrap gap-2">
-            <span class="badge-tested">Measured on our rig, 2026-10</span>
-            <span class="badge">102.39 / 90.52 / 44.4 tok/s</span>
-          </p>
-        </a>
-        <a class="card p-6" href="/flash-daily">
-          <p class="kicker">Fast agent</p>
-          <h3 class="mt-2 text-2xl tracking-tight">Qwen 3.8 Flash · UD-Q6_K_XL</h3>
-          <p class="mt-3 text-muted">Two-card Q6 at 262K: Strata <strong class="text-ink">32.8 tok/s</strong> at 8K/32K, 31.8 at 100K. Prior first-party ~32.6 vs llama.cpp ~16. DDR5 speed is a visible factor.</p>
-          <p class="mt-4 flex flex-wrap gap-2">
-            <span class="badge-tested">Measured on our rig, 2026-10</span>
-            <span class="badge">32.8 / 31.8 tok/s</span>
-          </p>
-        </a>
-        <a class="card p-6" href="/qwen36-dual">
-          <p class="kicker">Two cards</p>
-          <h3 class="mt-2 text-2xl tracking-tight">35B · two copies beat a split</h3>
-          <p class="mt-3 text-muted">UD-Q5_K_XL on llama.cpp Vulkan, DDR5-5200. Two single-card copies: about 100 tok/s per request, 172 total at 2 concurrent. A split server tops out at 79.</p>
-          <p class="mt-4 flex flex-wrap gap-2">
-            <span class="badge-tested">Measured on our rig, 2026-10</span>
-            <span class="badge">0 errors in 423</span>
-          </p>
-        </a>
-        <a class="card p-6" href="/benchmarks">
-          <p class="kicker">First-party</p>
-          <h3 class="mt-2 text-2xl tracking-tight">Benchmarks</h3>
-          <p class="mt-3 text-muted">Overnight 35B llama.cpp matrix from official run cards — UD-Q5 / Q5 / Q4 / Q6 at 4K–256K, one GPU and split. Flash Strata vs llama.cpp stays its own cited block. Empty cells stay not measured.</p>
-          <p class="mt-4 flex flex-wrap gap-2">
-            <span class="badge-tested">Measured on our rig, 2026-10</span>
-            <span class="badge">No leaderboard spam</span>
-          </p>
-        </a>
-      </div>
-    </section>
-
-    <section class="border-y border-line bg-raised/30">
-      <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <p class="kicker">Also in the lab</p>
-        <h2 class="display mt-2 text-3xl sm:text-4xl">Compare, jargon, and the rest of the stack</h2>
-        <div class="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          <a class="card p-6" href="/compare">
-            <p class="kicker">Decisions</p>
-            <h3 class="mt-2 text-2xl tracking-tight">Compare 35B</h3>
-            <p class="mt-3 text-sm text-muted">One GPU vs split, and Q6 / Q5 / Q4 plus a labeled Q3 estimate — from official cards.</p>
-          </a>
-          <a class="card p-6" href="/glossary">
-            <p class="kicker">Words</p>
-            <h3 class="mt-2 text-2xl tracking-tight">Glossary</h3>
-            <p class="mt-3 text-sm text-muted">ROCm, GGUF, Q3–Q6, KV cache, run cards — plain English for a home Radeon box.</p>
-          </a>
-          <a class="card p-6" href="/results">
-            <p class="kicker">Comparable</p>
-            <h3 class="mt-2 text-2xl tracking-tight">Official run cards</h3>
-            <p class="mt-3 text-sm text-muted">amdai-bench/run@1 cards credited to AMDai on the local desktop. Exact launch command.</p>
-          </a>
-          <a class="card p-6" href="/rocm">
-            <p class="kicker">The stack</p>
-            <h3 class="mt-2 text-2xl tracking-tight">What is ROCm</h3>
-            <p class="mt-3 text-sm text-muted">Plain-English deep dive: the stack, gfx IDs, Vulkan vs HIP, versions.</p>
-          </a>
-          <a class="card p-6" href="/troubleshoot">
-            <p class="kicker">When it breaks</p>
-            <h3 class="mt-2 text-2xl tracking-tight">Troubleshooter</h3>
-            <p class="mt-3 text-sm text-muted">Start from a symptom, or paste a log. Cited ROCm / llama.cpp / Ollama patterns.</p>
-          </a>
-          <a class="card p-6" href="/gpus">
-            <p class="kicker">Hardware</p>
-            <h3 class="mt-2 text-2xl tracking-tight">GPU directory</h3>
-            <p class="mt-3 text-sm text-muted">Radeon cards, gfx IDs, VRAM, official ROCm rows. No invented support claims.</p>
-          </a>
-          <a class="card p-6" href="/image-gen">
-            <p class="kicker">Pictures</p>
-            <h3 class="mt-2 text-2xl tracking-tight">Image gen on Radeon</h3>
-            <p class="mt-3 text-sm text-muted">Cited ComfyUI-first SD / SDXL / Flux-class guide. Linux first. Speeds not yet measured by AMDai.</p>
-          </a>
-          <a class="card p-6" href="/vision">
-            <p class="kicker">See a picture</p>
-            <h3 class="mt-2 text-2xl tracking-tight">Vision on Radeon</h3>
-            <p class="mt-3 text-sm text-muted">Cited llama.cpp mmproj path. Linux first. Speeds not yet measured by AMDai. Q3 is a labeled estimate.</p>
-          </a>
-          <a class="card p-6" href="/speech">
-            <p class="kicker">Speech</p>
-            <h3 class="mt-2 text-2xl tracking-tight">Speech on Radeon</h3>
-            <p class="mt-3 text-sm text-muted">Cited whisper.cpp Vulkan STT plus Piper TTS. Linux first. Speeds not yet measured by AMDai.</p>
-          </a>
-          <a class="card p-6" href="/serving">
-            <p class="kicker">Many users</p>
-            <h3 class="mt-2 text-2xl tracking-tight">Serving on 1–2 cards</h3>
-            <p class="mt-3 text-sm text-muted">llama.cpp -np and --split-mode first. Third-party vLLM and Radiance figures labeled. Our lab 35B and Flash.</p>
-          </a>
-          <a class="card p-6" href="/long-context">
-            <p class="kicker">Context</p>
-            <h3 class="mt-2 text-2xl tracking-tight">Long context on Radeon</h3>
-            <p class="mt-3 text-sm text-muted">128K–262K from local desktop 35B llama.cpp cards. f16 KV default. Empty cells stay not measured yet.</p>
-          </a>
-          <a class="card p-6" href="/rag">
-            <p class="kicker">Your files</p>
-            <h3 class="mt-2 text-2xl tracking-tight">RAG on Radeon</h3>
-            <p class="mt-3 text-sm text-muted">Cited llama.cpp-first local RAG for PDFs and notes. Linux first. Speeds not yet measured by AMDai.</p>
-          </a>
-        </div>
-        <NextSteps path="/" />
-      </div>
-    </section>
-
-    <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-      <HouseRules />
-      <div class="mt-8 grid gap-4 md:grid-cols-3">
-        <a class="card p-6" href="/budget">
-          <p class="kicker">Spend</p>
-          <h3 class="mt-2 text-2xl tracking-tight">Setup by budget</h3>
-          <p class="mt-3 text-muted">Starter 16 GB through the two-R9700 Pro rig. No invented prices.</p>
-        </a>
-        <a class="card p-6" href="/calculator">
-          <p class="kicker">Fit check</p>
-          <h3 class="mt-2 text-2xl tracking-tight">Quant calculator</h3>
-          <p class="mt-3 text-muted">Weights, KV, and overhead stacked against card capacity. Shareable URL.</p>
-        </a>
-        <a class="card p-6" href="/abliterated">
-          <p class="kicker">Educational</p>
-          <h3 class="mt-2 text-2xl tracking-tight">Abliterated hub</h3>
-          <p class="mt-3 text-muted">Never the default. Test official instruct first. Tested pick: being reworked.</p>
-        </a>
-      </div>
+    <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <p class="kicker">The rest of the site</p>
+      <h2 class="display mt-2 text-3xl">Guides, not a second homepage</h2>
+      <p class="mt-3 max-w-2xl text-muted">
+        Full write-ups live on their own pages. The picker above is the short path.
+      </p>
+      <p class="mt-6 flex flex-wrap gap-2">
+        <a class="btn-ghost" href="/gpus">GPU directory</a>
+        <a class="btn-ghost" href="/models">Models</a>
+        <a class="btn-ghost" href="/calculator">Calculator</a>
+        <a class="btn-ghost" href="/budget">Size the box</a>
+        <a class="btn-ghost" href="/compare">Compare</a>
+        <a class="btn-ghost" href="/troubleshoot">Troubleshoot</a>
+        <a class="btn-ghost" href="/image-gen">Image gen</a>
+        <a class="btn-ghost" href="/faq">FAQ</a>
+      </p>
+      <NextSteps path="/" />
     </section>
 
     <section class="border-t border-line">
-      <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2">
-        <div>
-          <p class="kicker">Tutorials</p>
-          <h2 class="display mt-2 text-3xl">Do the work</h2>
-          <ul class="mt-5 divide-y divide-line">
-            {tutorials.map((item) => (
-              <li class="py-3">
-                <a class="font-medium hover:text-accent-ink" href={`/tutorials/${item.id}`}>{item.data.title}</a>
-                <p class="text-sm text-muted">{item.data.description}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <p class="kicker">Dated notes</p>
-          <h2 class="display mt-2 text-3xl">ROCm / vLLM snapshots</h2>
-          <ul class="mt-5 divide-y divide-line">
-            {updates.map((item) => (
-              <li class="py-3">
-                <p class="font-mono text-[0.68rem] text-faint">{item.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</p>
-                <a class="font-medium hover:text-accent-ink" href="/updates">{item.data.title}</a>
-                <p class="text-sm text-muted">{item.data.summary}</p>
-              </li>
-            ))}
-          </ul>
-          <ul class="mt-6 space-y-2 text-sm">
-            {posts.map((post) => (
-              <li><a class="text-muted hover:text-ink" href={`/blog/${post.id}`}>{post.data.title}</a></li>
-            ))}
-          </ul>
-          <p class="mt-4 text-sm">
-            <a class="text-muted hover:text-ink" href={officialLinks.compatibility}>AMD GPU matrix ↗</a>
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="border-t border-line">
-      <div class="mx-auto max-w-3xl px-4 py-14 sm:px-6">
+      <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
         <NewsletterSignup variant="article" />
       </div>
     </section>
